@@ -1,13 +1,16 @@
 use std::collections::HashMap;
 
 pub fn collect(data: &str) -> Vec<(u32, u32)> {
-    data
-        .lines()
+    data.lines()
         .map(|line| line.parse::<u32>().unwrap())
         .fold(HashMap::<u32, u32>::new(), |mut m, val| {
             match m.get_mut(&val) {
-                Some(v) => { *v += 1; },
-                None => { m.insert(val, 1); }
+                Some(v) => {
+                    *v += 1;
+                }
+                None => {
+                    m.insert(val, 1);
+                }
             };
             m
         })
