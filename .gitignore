@@ -1,3 +1,5 @@
-.idea
+.idea/
+result
+target/
 cookie.txt
 src/today.txt
