@@ -1,6 +1,5 @@
-# Base generated with `nix flake init -t github:ipetkov/crane#quick-start`
 {
-  description = "Build a cargo project";
+  description = "Subserial's Advent of Code 2026";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/release-26.11";
