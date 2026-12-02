@@ -25,7 +25,13 @@
         inherit (pkgs) lib;
 
         craneLib = crane.mkLib pkgs;
-        src = craneLib.cleanCargoSource ./.;
+        txtOrCargo = path: type:
+          (builtins.match ".*txt$" path != null) ||
+          (craneLib.filterCargoSources path type);
+        src = lib.cleanSourceWith {
+          src = ./.;
+          filter = txtOrCargo;
+        };
 
         # Common arguments can be set here to avoid repeating them later
         commonArgs = {
@@ -70,6 +76,13 @@
 
         packages = {
           default = advent;
+          test-input = craneLib.buildPackage (
+            commonArgs
+            // {
+              inherit cargoArtifacts;
+              cargoExtraArgs = "--features test-input";
+            }
+          );
         };
 
         apps.default = flake-utils.lib.mkApp {
